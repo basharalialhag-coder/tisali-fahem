@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تسالي فاهم | فاهم... يفهمك — منيو وساعات العمل والموقع</title>
+  <meta name="description" content="تسالي فاهم — محل أكل يمني سريع على أصوله: بطاط فاهم، باخمري، معصوب، عريكة، مطبق، خبز طاوة وشاي عدني. ساعات العمل من ٤ فجراً إلى ١ بعد منتصف الليل." />
+  <meta name="keywords" content="تسالي فاهم, Tisali Fahem, منيو تسالي فاهم, بطاط فاهم, باخمري, معصوب, عريكة, شاي عدني, أكل يمني" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="restaurant" />
+  <meta property="og:locale" content="ar_SA" />
+  <meta property="og:title" content="تسالي فاهم | فاهم... يفهمك" />
+  <meta property="og:description" content="تسالي يمنية على أصولها: بطاط فاهم، باخمري، معصوب وشاي عدني. مفتوح من ٤ فجراً إلى ١ بعد منتصف الليل." />
+  <meta property="og:image" content="./assets/storefront.jpg" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="تسالي فاهم | فاهم... يفهمك" />
+  <meta name="twitter:description" content="تسالي يمنية على أصولها: بطاط فاهم، باخمري، معصوب وشاي عدني." />
+  <meta name="twitter:image" content="./assets/storefront.jpg" />
+
+  <link rel="icon" type="image/jpeg" href="./assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Structured Data for Google Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "تسالي فاهم",
+    "alternateName": "Tisali Fahem",
+    "description": "تسالي يمنية على أصولها: بطاط فاهم، باخمري، معصوب، عريكة وشاي عدني.",
+    "servesCuisine": "Yemeni",
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "04:00",
+        "closes": "01:00"
+      }
+    ],
+    "hasMap": "https://maps.app.goo.gl/LyjX2GS75ZqVzBYx5?g_st=ic",
+    "sameAs": [
+      "https://instagram.com/tisali.fahem",
+      "https://tiktok.com/@tasali.fahem"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="#top" class="brand-logo" id="nav-brand-logo">
+          <img src="./assets/logo.jpg" alt="شعار تسالي فاهم" />
+          <span>تسالي فاهم</span>
+        </a>
+        <nav class="nav-links" aria-label="التنقل الرئيسي">
+          <a href="#menu">المنيو</a>
+          <a href="#story">قصتنا</a>
+          <a href="#location">ساعات العمل والموقع</a>
+        </nav>
+      </div>
+      <a href="#follow" class="btn btn-primary" id="nav-follow-btn">تابعنا</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <span class="hero-badge">تم الافتتاح</span>
+        <h1>فاهم... يفهمك</h1>
+        <p class="hero-subtitle">تسالي يمنية على أصولها: بطاط فاهم، باخمري، معصوب وشاي عدني.</p>
+
+        <div class="hours-pill">
+          <span aria-hidden="true">🕒</span>
+          <span>ساعات العمل من ٤ فجراً إلى ١ بعد منتصف الليل</span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary" id="hero-menu-btn">شيّك على المنيو</a>
+          <a href="#follow" class="btn btn-outline" id="hero-follow-btn">تابعنا</a>
+        </div>
+
+        <div class="hero-count-box">
+          <span class="hero-count-num">١٢</span>
+          <span class="hero-count-label">صنف في المنيو</span>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- Menu Section -->
+    <section id="menu" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">— منيو فاهم</span>
+          <h2 class="section-title">نفهمك كل الوقت</h2>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="تصفية أصناف المنيو">
+          <button class="filter-btn active" role="tab" aria-selected="true" data-filter="all" type="button">الكل (١٢)</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-filter="batat" type="button">بطاط وساندويتشات</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-filter="pastries" type="button">معجنات وخبز</button>
+          <button class="filter-btn" role="tab" aria-selected="false" data-filter="sweets-tea" type="button">عريكة ومعصوب وشاي</button>
+        </div>
+
+        <div class="menu-grid" id="menu-grid">
+          <article class="menu-card" data-category="batat">
+            <div class="menu-card-img-wrap">
+              <img src="./assets/batat.jpg" alt="صحن بطاط فاهم" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-card-title">صحن بطاط فاهم</h3>
+              <p class="menu-card-options">صغير، وسط، كبير</p>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="batat">
+            <div class="menu-card-img-wrap">
+              <img src="./assets/sandwiches.jpg" alt="شبس فاهم" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-card-title">شبس فاهم</h3>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="batat">
+            <div class="menu-card-img-wrap">
+              <img src="./assets/batat.jpg" alt="بيض مسلوق فاهم" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-card-title">بيض مسلوق فاهم</h3>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="batat">
+            <div class="menu-card-img-wrap">
+              <img src="./assets/sandwiches.jpg" alt="ساندويتش بطاط وبيض" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-card-title">ساندويتش بطاط وبيض</h3>
+              <p class="menu-card-options">روتي أو خبز</p>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="batat">
+            <div class="menu-card-img-wrap">
+              <img src="./assets/sandwiches.jpg" alt="ساندويتش بطاط" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-card-title">ساندويتش بطاط</h3>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="batat">
+            <div class="menu-card-img-wrap">
+              <img src="./assets/sandwiches.jpg" alt="ساندويتش بيض" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-card-title">ساندويتش بيض</h3>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="pastries">
+            <div class="menu-card-img-wrap">
+              <img src="./assets/pastries.jpg" alt="خبز طاوة" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-card-title">خبز طاوة</h3>
+              <p class="menu-card-options">عادي، جبن، بيض</p>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="pastries">
+            <div class="menu-card-img-wrap">
+              <img src="./assets/pastries.jpg" alt="مطبّق" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-card-title">مطبّق</h3>
+              <p class="menu-card-options">خضار، جبن</p>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="pastries">
+            <div class="menu-card-img-wrap">
+              <img src="./assets/pastries.jpg" alt="باخمري" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-card-title">باخمري</h3>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="sweets-tea">
+            <div class="menu-card-img-wrap">
+              <img src="./assets/areekah.jpg" alt="عريكة فاهم" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-card-title">عريكة فاهم</h3>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="sweets-tea">
+            <div class="menu-card-img-wrap">
+              <img src="./assets/areekah.jpg" alt="معصوب فاهم" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-card-title">معصوب فاهم</h3>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="sweets-tea">
+            <div class="menu-card-img-wrap">
+              <img src="./assets/areekah.jpg" alt="شاي أحمر وشاي عدني" loading="lazy" />
+            </div>
+            <div class="menu-card-body">
+              <h3 class="menu-card-title">شاي أحمر وشاي عدني</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- Story Section -->
+    <section id="story" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">— قصتنا</span>
+          <h2 class="section-title">ليش «فاهم»؟</h2>
+        </div>
+
+        <div class="story-content">
+          <p>تسالي محل أكل يمني، لأن الجوع ما له وقت.</p>
+          <p>سمّيناه «فاهم» لأننا نبيه يفهمك: أكل سريع وطعمه يوصل من أول لقمة.</p>
+          <p>فتحنا أبوابنا، وحيّاكم في تسالي فاهم.</p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- Hours & Location Section -->
+    <section id="location" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">— ساعات العمل والموقع</span>
+          <h2 class="section-title">متى ووين؟</h2>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="info-icon" aria-hidden="true">🕒</div>
+            <h3>ساعات العمل</h3>
+            <p>من ٤ فجراً إلى ١ بعد منتصف الليل</p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon" aria-hidden="true">📍</div>
+            <h3>الموقع</h3>
+            <p>زورونا في محل تسالي فاهم أو افتحوا الموقع مباشرة على الخريطة.</p>
+            <a
+              href="https://maps.app.goo.gl/LyjX2GS75ZqVzBYx5?g_st=ic"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-dark"
+              id="open-maps-btn"
+            >
+              افتح الموقع على خرائط قوقل
+            </a>
+          </div>
+        </div>
+
+        <figure class="storefront-card" style="margin: 0;">
+          <img src="./assets/storefront.jpg" alt="لوحة محل تسالي فاهم الخارجية" loading="lazy" />
+          <figcaption class="storefront-caption">لوحة تسالي فاهم</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- Social CTA & Footer -->
+  <footer id="follow" class="social-footer">
+    <div class="container">
+      <h2>تابعنا</h2>
+      <p class="social-footer-sub">تابعوا جديد تسالي فاهم على حساباتنا.</p>
+
+      <div class="social-actions">
+        <a
+          href="https://instagram.com/tisali.fahem"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+          id="instagram-btn"
+        >
+          انستقرام
+        </a>
+        <a
+          href="https://tiktok.com/@tasali.fahem"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline-light"
+          id="tiktok-btn"
+        >
+          تيك توك
+        </a>
+      </div>
+
+      <div class="footer-bottom">
+        <img src="./assets/logo.jpg" alt="تسالي فاهم" class="footer-logo" />
+        <span class="footer-tagline">تسالي فاهم • فاهم... يفهمك</span>
+        <span class="footer-status">تم الافتتاح</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const menuCards = document.querySelectorAll('.menu-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+
+        const filter = btn.dataset.filter;
+        menuCards.forEach((card) => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden', !match);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
