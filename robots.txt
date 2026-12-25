@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://basharalialhag-coder.github.io/tisali-fahem/sitemap.xml
+Sitemap: https://tisalifahem.com/sitemap.xml
