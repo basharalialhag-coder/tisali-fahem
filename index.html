@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,6 +7,7 @@
   <meta name="description" content="تسالي فاهم — محل أكل يمني سريع على أصوله: بطاط فاهم، باخمري، معصوب، عريكة، مطبق، خبز طاوة وشاي عدني. ساعات العمل من ٤ فجراً إلى ١ بعد منتصف الليل." />
   <meta name="keywords" content="تسالي فاهم, Tisali Fahem, منيو تسالي فاهم, بطاط فاهم, باخمري, معصوب, عريكة, شاي عدني, أكل يمني" />
   <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#FAF4EA" id="theme-color-meta" />
   <link rel="canonical" href="https://tisali-fahem.vercel.app/" />
 
   <!-- Open Graph / Social Sharing -->
@@ -28,6 +29,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Restore saved theme before first paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('tisali_fahem_theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+          var meta = document.getElementById('theme-color-meta');
+          if (meta) meta.setAttribute('content', saved === 'dark' ? '#130904' : '#FAF4EA');
+        }
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- Structured Data for Google Search -->
   <script type="application/ld+json">
@@ -65,296 +80,514 @@
   </script>
 </head>
 <body>
+  <div class="yemeni-trim" aria-hidden="true"></div>
+
   <!-- Header -->
   <header class="site-header">
     <div class="container header-inner">
-      <div class="brand-group">
-        <a href="#top" class="brand-logo" id="nav-brand-logo">
-          <img src="./assets/logo.png" alt="شعار تسالي فاهم" />
+      <a href="#top" class="brand-link" id="nav-brand-logo">
+        <img src="./assets/logo.png" alt="شعار تسالي فاهم" />
+        <span class="brand-text-col">
           <span>تسالي فاهم</span>
-        </a>
-        <nav class="nav-links" aria-label="التنقل الرئيسي">
-          <a href="#menu">المنيو</a>
-          <a href="#story">قصتنا</a>
-          <a href="#location">ساعات العمل والموقع</a>
-        </nav>
+          <span class="brand-sub">فاهم... يفهمك</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="#studio">فاهم يختار لك</a>
+        <a href="#menu">المنيو</a>
+        <a href="#story">قصتنا</a>
+        <a href="#location">ساعات العمل والموقع</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Dual Theme Switcher (Normal Light / Night Dark) -->
+        <div class="theme-switcher" role="group" aria-label="اختيار مظهر الموقع">
+          <button type="button" class="theme-opt active" id="theme-light-btn" data-set-theme="light" aria-pressed="true" title="الوضع العادي">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <span class="theme-label">عادي</span>
+          </button>
+          <button type="button" class="theme-opt" id="theme-dark-btn" data-set-theme="dark" aria-pressed="false" title="الوضع الليلي">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span class="theme-label">ليلي</span>
+          </button>
+        </div>
+
+        <div class="status-chip open" id="header-status-chip" title="الحالة المباشرة حسب توقيت السعودية">
+          <span class="status-dot"></span>
+          <span id="header-status-text">مفتوح الآن</span>
+        </div>
+
+        <button class="tray-btn" id="open-tray-btn" type="button" aria-label="فتح قائمة طلبي">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="tray-label">قائمة طلبي</span>
+          <span class="tray-count" id="tray-count">٠</span>
+        </button>
+
+        <button class="mobile-menu-toggle" id="mobile-menu-btn" type="button" aria-label="فتح القائمة" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
       </div>
-      <a href="#follow" class="btn btn-primary" id="nav-follow-btn">تابعنا</a>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobile-nav">
+      <a href="#studio">فاهم يختار لك / كوّن وجبتك</a>
+      <a href="#menu">المنيو الكامل (١٢ صنف)</a>
+      <a href="#story">قصتنا</a>
+      <a href="#location">ساعات العمل والموقع</a>
+      <a href="#follow">تابعنا</a>
     </div>
   </header>
 
   <main id="top">
     <!-- Hero Section -->
     <section class="hero">
-      <div class="container">
-        <span class="hero-badge">تم الافتتاح</span>
-        <h1>فاهم... يفهمك</h1>
-        <p class="hero-subtitle">تسالي يمنية على أصولها: بطاط فاهم، باخمري، معصوب وشاي عدني.</p>
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">تسالي يمنية على أصولها • تم الافتتاح</div>
+          <h1>فاهم<span class="accent-mark">...</span> يفهمك</h1>
+          <p class="hero-lead">
+            من ٤ الفجر لين ١ بعد منتصف الليل — بطاط فاهم، باخمري ساخن، خبز طاوة، معصوب وعريكة وشاي عدني مضبوط يوصلك طعمه من أول لقمة.
+          </p>
 
-        <div class="hours-pill">
-          <span aria-hidden="true">🕒</span>
-          <span>ساعات العمل من ٤ فجراً إلى ١ بعد منتصف الليل</span>
+          <!-- Live Countdown Status Box -->
+          <div class="live-hours-box">
+            <div class="live-hours-left">
+              <span class="live-indicator" id="live-dot"></span>
+              <div>
+                <span class="live-hours-title" id="live-title">مفتوح الآن ونستقبلكم</span>
+                <span class="live-hours-sub" id="live-clock">ساعات العمل: ٤:٠٠ فجراً — ١:٠٠ ليلاً</span>
+              </div>
+            </div>
+            <span class="live-countdown-pill" id="live-countdown">٢١ ساعة يومياً</span>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary" id="hero-menu-btn">شيّك على المنيو</a>
+            <a href="#studio" class="btn btn-outline" id="hero-studio-btn">فاهم يختار لك</a>
+            <a href="#location" class="btn btn-ghost" id="hero-location-btn">الموقع على الخريطة</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div>
+              <span class="metric-val">٢١ <span>ساعة</span></span>
+              <span class="metric-lbl">يومياً من ٤ص حتى ١ص</span>
+            </div>
+            <div>
+              <span class="metric-val">١٢ <span>صنف</span></span>
+              <span class="metric-lbl">أصناف يمنية مختارة</span>
+            </div>
+            <div>
+              <span class="metric-val" id="hero-status-short">مفتوح <span>الآن</span></span>
+              <span class="metric-lbl" id="hero-clock-sub">حسب توقيت السعودية</span>
+            </div>
+          </div>
         </div>
 
-        <div class="hero-actions">
-          <a href="#menu" class="btn btn-primary" id="hero-menu-btn">شيّك على المنيو</a>
-          <a href="#follow" class="btn btn-outline" id="hero-follow-btn">تابعنا</a>
-        </div>
+        <!-- Interactive Dish Showcase Stage -->
+        <div class="hero-stage" aria-label="عرض تفاعلي لأشهر أصناف تسالي فاهم">
+          <div class="stage-top">
+            <span class="stage-kicker">✦ من أشهر أطباق فاهم</span>
+            <span class="stage-hours-mini">٤:٠٠ فجراً — ١:٠٠ ليلاً</span>
+          </div>
 
-        <div class="hero-count-box">
-          <span class="hero-count-num">١٢</span>
-          <span class="hero-count-label">صنف في المنيو</span>
-        </div>
-      </div>
-    </section>
+          <div class="stage-dish-frame">
+            <div class="stage-spotlight-ring" aria-hidden="true"></div>
+            <img id="stage-main-img" src="./assets/item-01-batat-plate.webp" alt="صحن بطاط فاهم" />
+          </div>
 
-    <hr class="section-divider" />
+          <div class="stage-dish-info">
+            <div>
+              <h2 class="stage-dish-title" id="stage-main-title">صحن بطاط فاهم</h2>
+              <p class="stage-dish-desc" id="stage-main-desc">مكعبات بطاط يمني دافئة ومتبّلة على أصولها — صغير، وسط، أو كبير</p>
+            </div>
+            <button class="stage-add-btn" id="stage-add-btn" type="button">+ أضف لطلبي</button>
+          </div>
 
-    <!-- Menu Section -->
-    <section id="menu" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">— منيو فاهم</span>
-          <h2 class="section-title">نفهمك كل الوقت</h2>
-        </div>
-
-        <div class="filter-bar" role="tablist" aria-label="تصفية أصناف المنيو">
-          <button class="filter-btn active" role="tab" aria-selected="true" data-filter="all" type="button">الكل (١٢)</button>
-          <button class="filter-btn" role="tab" aria-selected="false" data-filter="batat" type="button">بطاط وساندويتشات</button>
-          <button class="filter-btn" role="tab" aria-selected="false" data-filter="pastries" type="button">معجنات وخبز</button>
-          <button class="filter-btn" role="tab" aria-selected="false" data-filter="sweets-tea" type="button">عريكة ومعصوب وشاي</button>
-        </div>
-
-        <div class="menu-grid" id="menu-grid">
-          <article class="menu-card" data-category="batat">
-            <div class="menu-card-img-wrap">
-              <img src="./assets/item-01-batat-plate.webp" alt="صحن بطاط فاهم" loading="lazy" />
-            </div>
-            <div class="menu-card-body">
-              <h3 class="menu-card-title">صحن بطاط فاهم</h3>
-              <p class="menu-card-options">صغير، وسط، كبير</p>
-            </div>
-          </article>
-
-          <article class="menu-card" data-category="batat">
-            <div class="menu-card-img-wrap">
-              <img src="./assets/item-02-chips.webp" alt="شبس فاهم" loading="lazy" />
-            </div>
-            <div class="menu-card-body">
-              <h3 class="menu-card-title">شبس فاهم</h3>
-            </div>
-          </article>
-
-          <article class="menu-card" data-category="batat">
-            <div class="menu-card-img-wrap">
-              <img src="./assets/item-03-boiled-egg.webp" alt="بيض مسلوق فاهم" loading="lazy" />
-            </div>
-            <div class="menu-card-body">
-              <h3 class="menu-card-title">بيض مسلوق فاهم</h3>
-            </div>
-          </article>
-
-          <article class="menu-card" data-category="batat">
-            <div class="menu-card-img-wrap">
-              <img src="./assets/item-04-batat-egg-sandwich.webp" alt="ساندويتش بطاط وبيض" loading="lazy" />
-            </div>
-            <div class="menu-card-body">
-              <h3 class="menu-card-title">ساندويتش بطاط وبيض</h3>
-              <p class="menu-card-options">روتي أو خبز</p>
-            </div>
-          </article>
-
-          <article class="menu-card" data-category="batat">
-            <div class="menu-card-img-wrap">
-              <img src="./assets/item-05-batat-sandwich.webp" alt="ساندويتش بطاط" loading="lazy" />
-            </div>
-            <div class="menu-card-body">
-              <h3 class="menu-card-title">ساندويتش بطاط</h3>
-            </div>
-          </article>
-
-          <article class="menu-card" data-category="batat">
-            <div class="menu-card-img-wrap">
-              <img src="./assets/item-06-egg-sandwich.webp" alt="ساندويتش بيض" loading="lazy" />
-            </div>
-            <div class="menu-card-body">
-              <h3 class="menu-card-title">ساندويتش بيض</h3>
-            </div>
-          </article>
-
-          <article class="menu-card" data-category="pastries">
-            <div class="menu-card-img-wrap">
-              <img src="./assets/item-07-tawah.webp" alt="خبز طاوة" loading="lazy" />
-            </div>
-            <div class="menu-card-body">
-              <h3 class="menu-card-title">خبز طاوة</h3>
-              <p class="menu-card-options">عادي، جبن، بيض</p>
-            </div>
-          </article>
-
-          <article class="menu-card" data-category="pastries">
-            <div class="menu-card-img-wrap">
-              <img src="./assets/item-08-mutabbaq.webp" alt="مطبّق" loading="lazy" />
-            </div>
-            <div class="menu-card-body">
-              <h3 class="menu-card-title">مطبّق</h3>
-              <p class="menu-card-options">خضار، جبن</p>
-            </div>
-          </article>
-
-          <article class="menu-card" data-category="pastries">
-            <div class="menu-card-img-wrap">
-              <img src="./assets/item-09-bakhmari.webp" alt="باخمري" loading="lazy" />
-            </div>
-            <div class="menu-card-body">
-              <h3 class="menu-card-title">باخمري</h3>
-            </div>
-          </article>
-
-          <article class="menu-card" data-category="sweets-tea">
-            <div class="menu-card-img-wrap">
-              <img src="./assets/item-10-areekah.webp" alt="عريكة فاهم" loading="lazy" />
-            </div>
-            <div class="menu-card-body">
-              <h3 class="menu-card-title">عريكة فاهم</h3>
-            </div>
-          </article>
-
-          <article class="menu-card" data-category="sweets-tea">
-            <div class="menu-card-img-wrap">
-              <img src="./assets/item-11-masoub.webp" alt="معصوب فاهم" loading="lazy" />
-            </div>
-            <div class="menu-card-body">
-              <h3 class="menu-card-title">معصوب فاهم</h3>
-            </div>
-          </article>
-
-          <article class="menu-card" data-category="sweets-tea">
-            <div class="menu-card-img-wrap">
-              <img src="./assets/item-12-tea.webp" alt="شاي أحمر وشاي عدني" loading="lazy" />
-            </div>
-            <div class="menu-card-body">
-              <h3 class="menu-card-title">شاي أحمر وشاي عدني</h3>
-            </div>
-          </article>
+          <div class="stage-thumbs" id="stage-thumbs"></div>
         </div>
       </div>
     </section>
 
-    <hr class="section-divider" />
+    <!-- Flavor Marquee Strip -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-item">
+          <span>صحن بطاط فاهم</span><span class="marquee-star">✦</span>
+          <span>باخمري طازج</span><span class="marquee-star">✦</span>
+          <span>شاي عدني على الأصول</span><span class="marquee-star">✦</span>
+          <span>عريكة ومعصوب فاهم</span><span class="marquee-star">✦</span>
+          <span>خبز طاوة ومطبّق</span><span class="marquee-star">✦</span>
+          <span>مفتوح يومياً من ٤ فجراً إلى ١ ليلاً</span><span class="marquee-star">✦</span>
+        </div>
+        <div class="marquee-item">
+          <span>صحن بطاط فاهم</span><span class="marquee-star">✦</span>
+          <span>باخمري طازج</span><span class="marquee-star">✦</span>
+          <span>شاي عدني على الأصول</span><span class="marquee-star">✦</span>
+          <span>عريكة ومعصوب فاهم</span><span class="marquee-star">✦</span>
+          <span>خبز طاوة ومطبّق</span><span class="marquee-star">✦</span>
+          <span>مفتوح يومياً من ٤ فجراً إلى ١ ليلاً</span><span class="marquee-star">✦</span>
+        </div>
+      </div>
+    </div>
 
-    <!-- Story Section -->
-    <section id="story" class="section">
+    <!-- Unified Interactive Studio: Mood Picker + 3-Step Meal Builder + Surprise Roulette -->
+    <section id="studio" class="section section-alt reveal">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">— قصتنا</span>
-          <h2 class="section-title">ليش «فاهم»؟</h2>
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">تجربة تفاعلية</span>
+            <h2 class="section-title">لأن الجوع ما له وقت — فاهم يضبّطك</h2>
+            <p class="section-desc">خلّ فاهم يرشّح لك حسب وقت اليوم، أو كوّن وجبتك بنفسك في ٣ خطوات، أو جرّب حظك باختيار مفاجئ.</p>
+          </div>
+
+          <div class="studio-mode-switch" role="tablist" aria-label="طريقة اختيار الوجبة">
+            <button type="button" class="studio-mode-btn active" data-studio-tab="mood" role="tab" aria-selected="true">وش جوّك الحين؟</button>
+            <button type="button" class="studio-mode-btn" data-studio-tab="builder" role="tab" aria-selected="false">كوّن وجبتك</button>
+            <button type="button" class="studio-mode-btn" data-studio-tab="roulette" role="tab" aria-selected="false">محتار؟ جرّب حظك</button>
+          </div>
         </div>
 
-        <div class="story-content">
-          <p>تسالي محل أكل يمني، لأن الجوع ما له وقت.</p>
-          <p>سمّيناه «فاهم» لأننا نبيه يفهمك: أكل سريع وطعمه يوصل من أول لقمة.</p>
-          <p>فتحنا أبوابنا، وحيّاكم في تسالي فاهم.</p>
+        <!-- Pane 1: Mood / Time Picker -->
+        <div class="studio-pane active" id="pane-mood">
+          <div class="mood-tabs" id="mood-tabs" role="tablist"></div>
+
+          <div class="mood-result-box">
+            <div class="mood-result-top">
+              <div>
+                <h3 class="mood-result-title" id="mood-result-title"></h3>
+                <p class="mood-result-copy" id="mood-result-copy"></p>
+              </div>
+              <button class="btn btn-primary" id="add-combo-btn" type="button">أضف التشكيلة لقائمة طلبي</button>
+            </div>
+            <div class="mood-dishes-grid" id="mood-dishes-grid"></div>
+          </div>
+        </div>
+
+        <!-- Pane 2: 3-Step Meal Builder -->
+        <div class="studio-pane" id="pane-builder">
+          <div class="builder-shell">
+            <div class="builder-steps">
+              <div class="step-block">
+                <h3><span class="step-num">١</span> اختر الأساسي</h3>
+                <div class="builder-choices" id="step-1-grid"></div>
+              </div>
+
+              <div class="step-block">
+                <h3><span class="step-num">٢</span> أضف معجنات أو خبز</h3>
+                <div class="builder-choices" id="step-2-grid"></div>
+              </div>
+
+              <div class="step-block">
+                <h3><span class="step-num">٣</span> اختمها بالشاي أو الحلا</h3>
+                <div class="builder-choices" id="step-3-grid"></div>
+              </div>
+            </div>
+
+            <aside class="builder-summary">
+              <h3>ملخص وجبتك المختارة</h3>
+              <span class="builder-summary-sub">تشكيلة مضبوطة على ذوقك</span>
+              <div class="summary-list" id="builder-summary-list"></div>
+              <button type="button" class="btn btn-primary" style="width: 100%;" id="add-built-meal-btn">أضف الوجبة لقائمة طلبي</button>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Pane 3: Interactive Surprise Roulette -->
+        <div class="studio-pane" id="pane-roulette">
+          <div class="roulette-shell">
+            <div class="roulette-top">
+              <div>
+                <h3>محتار وش تطلب؟ خلّ فاهم يفاجئك!</h3>
+                <p>اضغط على زر التبديل عشان يسحب لك وجبة كاملة عشوائية من أطباقنا.</p>
+              </div>
+              <button type="button" class="btn btn-outline" id="spin-roulette-btn">اقترح تشكيلة ثانية ↻</button>
+            </div>
+
+            <div class="roulette-slots" id="roulette-slots"></div>
+
+            <div class="roulette-actions">
+              <button type="button" class="btn btn-primary" id="add-roulette-btn">أضف المفاجأة لقائمة طلبي</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <hr class="section-divider" />
+    <!-- Full Menu Section -->
+    <section id="menu" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">منيو فاهم</span>
+            <h2 class="section-title">نفهمك كل الوقت</h2>
+            <p class="section-desc">اختر الحجم أو الحشوة مباشرة، احفظ أصنافك المفضلة بالقلب، أو اضغط على أي طبق للتفاصيل وجهّز طلبك قبل توصل.</p>
+          </div>
+        </div>
+
+        <div class="menu-controls">
+          <div class="filter-pills" id="filter-pills" role="tablist" aria-label="تصفية أصناف المنيو">
+            <button class="filter-pill active" role="tab" aria-selected="true" data-filter="all" type="button">الكل (١٢)</button>
+            <button class="filter-pill" role="tab" aria-selected="false" data-filter="batat" type="button">بطاط وساندويتشات (٦)</button>
+            <button class="filter-pill" role="tab" aria-selected="false" data-filter="pastries" type="button">معجنات وخبز (٣)</button>
+            <button class="filter-pill" role="tab" aria-selected="false" data-filter="sweets-tea" type="button">عريكة ومعصوب وشاي (٣)</button>
+            <button class="filter-pill" role="tab" aria-selected="false" data-filter="favorites" type="button" id="favorites-filter-btn">المفضلة (٠)</button>
+          </div>
+
+          <div class="menu-search-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" class="menu-search" id="menu-search" placeholder="ابحث في المنيو... باخمري، شاي، بطاط" aria-label="البحث في المنيو" />
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menu-grid"></div>
+        <div class="empty-menu-state" id="empty-menu-state">ما لقينا أصناف هنا حالياً — جرّب تصنيف ثاني أو ابحث باسم الصنف.</div>
+      </div>
+    </section>
+
+    <!-- Interactive Story Section -->
+    <section id="story" class="section reveal" style="padding-top: 1.4rem;">
+      <div class="container">
+        <div class="story-panel">
+          <div>
+            <span class="eyebrow">قصتنا</span>
+            <h2 class="section-title">ليش «فاهم»؟</h2>
+
+            <div class="story-chapters-nav" id="story-chapters-nav" role="tablist" aria-label="فصول قصة تسالي فاهم">
+              <button type="button" class="story-chapter-btn active" data-story-idx="0" role="tab" aria-selected="true">١. البداية</button>
+              <button type="button" class="story-chapter-btn" data-story-idx="1" role="tab" aria-selected="false">٢. ليش «فاهم»؟</button>
+              <button type="button" class="story-chapter-btn" data-story-idx="2" role="tab" aria-selected="false">٣. حيّاكم الله</button>
+            </div>
+
+            <div class="story-chapter-card" id="story-chapter-card">
+              <div>
+                <p class="story-chapter-quote" id="story-quote">تسالي محل أكل يمني، لأن الجوع ما له وقت.</p>
+                <p class="story-chapter-detail" id="story-detail">بدأنا بفكرة بسيطة: أكل يمني أصيل وسريع يلقاك جاهز من ٤ الفجر لين ١ بعد منتصف الليل.</p>
+              </div>
+              <div class="story-chapter-footer">
+                <span class="story-step-indicator" id="story-step-indicator">الفصل ١ من ٣</span>
+                <div class="story-nav-arrows">
+                  <button type="button" class="story-arrow-btn" id="story-prev-btn">السابق</button>
+                  <button type="button" class="story-arrow-btn" id="story-next-btn">التالي</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="story-pillars">
+              <div>
+                <span class="pillar-num">٤ص — ١ص</span>
+                <span class="pillar-txt">فاتحين لك طول اليوم</span>
+              </div>
+              <div>
+                <span class="pillar-num">١٠٠٪</span>
+                <span class="pillar-txt">طعم يمني على أصوله</span>
+              </div>
+              <div>
+                <span class="pillar-num">من أول لقمة</span>
+                <span class="pillar-txt">سريع ودافئ ومضبوط</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="story-emblem-card">
+            <img id="story-visual-img" src="./assets/logo.png" alt="شعار تسالي فاهم" loading="lazy" />
+            <p class="story-emblem-quote" id="story-visual-title">تسالي فاهم</p>
+            <p class="story-emblem-sub" id="story-visual-sub">فاهم... يفهمك</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- Hours & Location Section -->
-    <section id="location" class="section">
+    <section id="location" class="section reveal">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">— ساعات العمل والموقع</span>
-          <h2 class="section-title">متى ووين؟</h2>
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">ساعات العمل والموقع</span>
+            <h2 class="section-title">متى ووين؟</h2>
+          </div>
         </div>
 
-        <div class="info-grid">
+        <div class="location-grid">
           <div class="info-card">
-            <div class="info-icon" aria-hidden="true">🕒</div>
+            <div class="info-card-head">
+              <div class="info-icon-box" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="status-chip open" id="card-status-chip">
+                <span class="status-dot"></span>
+                <span id="card-status-text">مفتوح الآن</span>
+              </div>
+            </div>
+
             <h3>ساعات العمل</h3>
-            <p>من ٤ فجراً إلى ١ بعد منتصف الليل</p>
+            <p>من ٤ فجراً إلى ١ بعد منتصف الليل طوال أيام الأسبوع.</p>
+
+            <div class="hours-timeline">
+              <div class="timeline-labels">
+                <span>٤:٠٠ فجراً (نفتح)</span>
+                <span>٢١ ساعة يومياً</span>
+                <span>١:٠٠ ليلاً (نغلق)</span>
+              </div>
+              <div class="timeline-track">
+                <div class="timeline-fill"></div>
+                <div class="timeline-now-marker" id="timeline-now-marker" title="الوقت الحالي"></div>
+              </div>
+              <div class="live-clock-note">
+                <span id="riyadh-clock-text">الوقت الآن في السعودية: --:--</span>
+                <span>كل أيام الأسبوع</span>
+              </div>
+            </div>
           </div>
 
           <div class="info-card">
-            <div class="info-icon" aria-hidden="true">📍</div>
+            <div class="info-icon-box" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+
             <h3>الموقع</h3>
-            <p>زورونا في محل تسالي فاهم أو افتحوا الموقع مباشرة على الخريطة.</p>
-            <a
-              href="https://maps.app.goo.gl/LyjX2GS75ZqVzBYx5?g_st=ic"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-dark"
-              id="open-maps-btn"
-            >
-              افتح الموقع على خرائط قوقل
-            </a>
+            <p>زورونا في محل تسالي فاهم أو افتحوا الموقع مباشرة على الخريطة، وتقدر تنسخ الرابط وترسله لأخوياك بضغطة.</p>
+
+            <div class="location-actions">
+              <a
+                href="https://maps.app.goo.gl/LyjX2GS75ZqVzBYx5?g_st=ic"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-dark"
+                id="open-maps-btn"
+              >
+                افتح الموقع على خرائط قوقل
+              </a>
+              <button class="btn btn-ghost" id="copy-map-btn" type="button">نسخ رابط الموقع</button>
+            </div>
           </div>
         </div>
 
-        <figure class="storefront-card" style="margin: 0;">
+        <figure class="storefront-showcase" style="margin: 0;">
           <img src="./assets/storefront.jpg" alt="لوحة محل تسالي فاهم الخارجية" loading="lazy" />
-          <figcaption class="storefront-caption">لوحة تسالي فاهم</figcaption>
+          <figcaption class="storefront-bar">
+            <strong>لوحة تسالي فاهم</strong>
+            <span>حيّاكم الله — سهل تشوفنا من الشارع</span>
+          </figcaption>
         </figure>
       </div>
     </section>
   </main>
 
-  <!-- Social CTA & Footer -->
-  <footer id="follow" class="social-footer">
-    <div class="container">
-      <h2>تابعنا</h2>
-      <p class="social-footer-sub">تابعوا جديد تسالي فاهم على حساباتنا.</p>
+  <div class="yemeni-trim" aria-hidden="true"></div>
 
-      <div class="social-actions">
-        <a
-          href="https://instagram.com/tisali.fahem"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-primary"
-          id="instagram-btn"
-        >
-          انستقرام
-        </a>
-        <a
-          href="https://tiktok.com/@tasali.fahem"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-outline-light"
-          id="tiktok-btn"
-        >
-          تيك توك
-        </a>
+  <!-- Social CTA & Footer -->
+  <footer id="follow" class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-cta">
+          <h2>تابعنا</h2>
+          <p>تابعوا جديد تسالي فاهم وتغطياتنا اليومية أول بأول على حساباتنا.</p>
+        </div>
+
+        <div class="social-cards">
+          <a href="https://instagram.com/tisali.fahem" target="_blank" rel="noopener noreferrer" class="social-card" id="instagram-btn">
+            <div class="social-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </div>
+            <div class="social-meta">
+              <strong>انستقرام</strong>
+              <span>@tisali.fahem</span>
+            </div>
+          </a>
+
+          <a href="https://tiktok.com/@tasali.fahem" target="_blank" rel="noopener noreferrer" class="social-card tiktok" id="tiktok-btn">
+            <div class="social-icon" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+            </div>
+            <div class="social-meta">
+              <strong>تيك توك</strong>
+              <span>@tasali.fahem</span>
+            </div>
+          </a>
+        </div>
       </div>
 
       <div class="footer-bottom">
-        <img src="./assets/logo.png" alt="تسالي فاهم" class="footer-logo" />
-        <span class="footer-tagline">تسالي فاهم • فاهم... يفهمك</span>
-        <span class="footer-status">تم الافتتاح</span>
+        <div class="footer-brand">
+          <img src="./assets/logo.png" alt="تسالي فاهم" />
+          <span>تسالي فاهم • فاهم... يفهمك</span>
+        </div>
+        <span>تم الافتتاح • مفتوح من ٤ فجراً إلى ١ بعد منتصف الليل</span>
       </div>
     </div>
   </footer>
 
-  <script>
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const menuCards = document.querySelectorAll('.menu-card');
+  <!-- Floating Quick-Order Dock -->
+  <div class="floating-tray-bar" id="floating-tray-bar" aria-live="polite">
+    <div class="floating-tray-info">
+      <span class="floating-tray-badge" id="floating-tray-count">٠</span>
+      <div class="floating-tray-text">
+        <strong>قائمة طلبك جاهزة</strong>
+        <span id="floating-tray-preview">اضغط لمراجعة الطلب ونسخه</span>
+      </div>
+    </div>
+    <button type="button" class="floating-tray-open" id="floating-tray-open">عرض الطلب</button>
+  </div>
 
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach((b) => {
-          b.classList.remove('active');
-          b.setAttribute('aria-selected', 'false');
-        });
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
+  <!-- Back-to-Top Button -->
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="العودة للأعلى">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
 
-        const filter = btn.dataset.filter;
-        menuCards.forEach((card) => {
-          const match = filter === 'all' || card.dataset.category === filter;
-          card.classList.toggle('hidden', !match);
-        });
-      });
-    });
-  </script>
+  <!-- Dish Quick-View Modal -->
+  <div class="modal-backdrop" id="dish-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-stage">
+        <button class="modal-close" id="modal-close-btn" type="button" aria-label="إغلاق">×</button>
+        <img id="modal-img" alt="" />
+      </div>
+      <div class="modal-content">
+        <h3 id="modal-title"></h3>
+        <p id="modal-desc"></p>
+
+        <div id="modal-options-wrap" style="display: none;">
+          <span class="option-group-label" id="modal-option-label">اختر النوع / الحجم:</span>
+          <div class="option-selector" id="modal-options"></div>
+        </div>
+
+        <div class="modal-actions">
+          <div class="qty-control">
+            <button type="button" id="modal-qty-minus" aria-label="إنقاص">−</button>
+            <span id="modal-qty-val">١</span>
+            <button type="button" id="modal-qty-plus" aria-label="زيادة">+</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="modal-add-btn">أضف لقائمة طلبي</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Tray Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="tray-drawer" role="dialog" aria-modal="true" aria-label="قائمة طلبي">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <h3>قائمة طلبي</h3>
+          <span class="drawer-sub">جهّز طلبك وانسخه قبل توصل المحل أو أرسله لأخوياك</span>
+        </div>
+        <button class="modal-close" style="position: static;" id="close-tray-btn" type="button" aria-label="إغلاق">×</button>
+      </div>
+
+      <div class="drawer-body" id="tray-body"></div>
+
+      <div class="drawer-footer">
+        <input type="text" class="note-input" id="tray-note" placeholder="ملاحظة اختيارية (مثلاً: بدون شطة، زيادة عسل...)" />
+        <div class="drawer-footer-actions">
+          <button type="button" class="btn btn-primary" id="copy-order-btn">نسخ قائمة الطلب</button>
+          <button type="button" class="clear-btn" id="clear-tray-btn">مسح</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js" defer></script>
 </body>
 </html>
